@@ -1,0 +1,46 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome false
+skinparam class {
+    BackgroundColor White
+    BorderColor Black
+    ArrowColor Black
+}
+skinparam note {
+    BackgroundColor #FFFFCC
+    BorderColor Black
+}
+
+' 1. Déclaration des classes et interfaces
+class Programme {
+}
+
+interface iCarre <<interface>> {
+  + perimetre(): float
+  + aire(): float
+}
+
+class AdaptRectangle {
+  + perimetre(): float
+  + aire(): float
+}
+
+class Rectangle {
+  - longueur : float
+  - largeur : float
+  + perimetre(): float
+  + aire(): float
+}
+
+
+' 3. Les relations et le placement
+' Le programme utilise iCarre (horizontal)
+Programme "0..1" -right-> "0..1" iCarre : + iCarre
+
+' L'adaptateur implémente iCarre (vertical vers le haut)
+iCarre <|.. AdaptRectangle
+
+' L'adaptateur possède un rectangle (horizontal vers la droite)
+AdaptRectangle "0..1" -right-> "1" Rectangle : + rectangle
+
+@enduml

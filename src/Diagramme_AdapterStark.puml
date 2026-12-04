@@ -1,0 +1,49 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+
+' 0. Le Client
+class Programme {
+}
+
+' 1. L'Interface (Target)
+interface Stack <<Interface>> {
+  + push(o: Object): void
+  + pop(): Object
+  + top(): Object
+}
+
+' 2. L'Adaptee (La classe existante)
+class DList <<Adaptee>> {
+  - head: Node
+  - tail: Node
+  - size: int
+  + insertFront(o: Object): void
+  + insertBack(o: Object): void
+  + removeFront(): Object
+  + removeBack(): Object
+  + getFront(): Object
+  + getBack(): Object
+  + isEmpty(): boolean
+  + size(): int
+}
+
+' 3. L'Adaptateur
+class DListImpStack <<Adaptateur>> {
+  + push(o: Object): void
+  + pop(): Object
+  + top(): Object
+}
+
+' --- LES RELATIONS ---
+
+' Le programme utilise l'interface (association horizontale)
+Programme "0..1" -right-> "0..1" Stack : + stack
+
+' L'adaptateur implémente l'interface (flèche pointillée vers le haut)
+Stack <|.. DListImpStack : implements
+
+' L'adaptateur hérite de la classe existante (flèche pleine vers la droite)
+DListImpStack -right-|> DList : extends
+
+@enduml

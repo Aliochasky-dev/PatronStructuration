@@ -1,0 +1,45 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+
+class Programme {
+}
+
+' 1. COMPONENT
+abstract class ElementFichier <<Component>> {
+  # nom: String
+  # type: String
+  + decrire(): void
+  + ajouter(e: ElementFichier): void
+  + supprimer(e: ElementFichier): void
+  + obtenir(i: int): ElementFichier
+}
+
+' 2. LEAF
+class FichierTxt <<Leaf>> {
+  + decrire(): void
+}
+class FichierPdf <<Leaf>> {
+  + decrire(): void
+}
+
+' 3. COMPOSITE
+class Dossier <<Composite>> {
+  - enfants: List<ElementFichier>
+  + decrire(): void
+  + ajouter(e: ElementFichier): void
+  + supprimer(e: ElementFichier): void
+  + obtenir(i: int): ElementFichier
+}
+
+' --- RELATIONS ---
+Programme -right-> ElementFichier : utilise
+
+ElementFichier <|-- FichierTxt : extends
+ElementFichier <|-- FichierPdf : extends
+ElementFichier <|-- Dossier : extends
+
+' La relation de composition récursive (le dossier contient des éléments)
+Dossier *--> "0..*" ElementFichier : contient
+
+@enduml
